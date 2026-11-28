@@ -1,0 +1,11 @@
+models/
+bin/
+skills/
+*.gguf
+*.gguf.sha256
+*.zip
+*.tar.gz
+__pycache__/
+.venv/
+.env
+*credentials*

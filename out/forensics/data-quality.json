@@ -1,0 +1,217 @@
+{
+  "gate": "PASS",
+  "dataset": {
+    "rows": 168,
+    "columns": 5,
+    "format": "csv"
+  },
+  "periods": {
+    "baseline_rows": 84,
+    "comparison_rows": 84,
+    "baseline": {
+      "period": "baseline",
+      "expected_days": 28,
+      "observed_days": 28,
+      "coverage_ratio": "1",
+      "missing_days": [],
+      "missing_days_total": 0,
+      "max_contiguous_gap": 0,
+      "rows": 84
+    },
+    "comparison": {
+      "period": "comparison",
+      "expected_days": 28,
+      "observed_days": 28,
+      "coverage_ratio": "1",
+      "missing_days": [],
+      "missing_days_total": 0,
+      "max_contiguous_gap": 0,
+      "rows": 84
+    }
+  },
+  "checks": [
+    {
+      "check": "input_structure",
+      "status": "pass",
+      "evidence": {
+        "rows": 168,
+        "columns": 5,
+        "headers_nonempty_unique": true
+      }
+    },
+    {
+      "check": "period_presence",
+      "status": "pass",
+      "evidence": {
+        "baseline_rows": 84,
+        "comparison_rows": 84
+      }
+    },
+    {
+      "check": "date_parse",
+      "status": "pass",
+      "evidence": {
+        "invalid": 0,
+        "future": 0,
+        "total": 168
+      }
+    },
+    {
+      "check": "unique_key",
+      "status": "pass",
+      "evidence": {
+        "fields": [
+          "date",
+          "channel",
+          "region"
+        ],
+        "duplicate_rows": 0
+      }
+    },
+    {
+      "check": "declared_grain",
+      "status": "pass",
+      "evidence": {
+        "fields": [
+          "date",
+          "channel",
+          "region"
+        ],
+        "duplicate_rows": 0
+      }
+    },
+    {
+      "check": "metric_numeric_fields",
+      "status": "pass",
+      "evidence": [
+        {
+          "field": "funded_listings",
+          "missing": 0,
+          "invalid": 0,
+          "negative": 0,
+          "negative_policy": "forbid",
+          "extreme_iqr3": 0,
+          "lower_bound": "-34",
+          "upper_bound": "57"
+        },
+        {
+          "field": "total_listings",
+          "missing": 0,
+          "invalid": 0,
+          "negative": 0,
+          "negative_policy": "forbid",
+          "extreme_iqr3": 0,
+          "lower_bound": "-43",
+          "upper_bound": "104"
+        }
+      ]
+    },
+    {
+      "check": "zero_denominator",
+      "status": "pass",
+      "evidence": {
+        "zero_rows": 0
+      }
+    },
+    {
+      "check": "configured_period_coverage",
+      "status": "pass",
+      "evidence": {
+        "calendar": {
+          "mode": "natural_days",
+          "holidays": []
+        },
+        "thresholds": {
+          "block_below": "0.6",
+          "pass_at_or_above": "0.9",
+          "max_contiguous_gap": 3
+        },
+        "baseline": {
+          "period": "baseline",
+          "expected_days": 28,
+          "observed_days": 28,
+          "coverage_ratio": "1",
+          "missing_days": [],
+          "missing_days_total": 0,
+          "max_contiguous_gap": 0,
+          "rows": 84
+        },
+        "comparison": {
+          "period": "comparison",
+          "expected_days": 28,
+          "observed_days": 28,
+          "coverage_ratio": "1",
+          "missing_days": [],
+          "missing_days_total": 0,
+          "max_contiguous_gap": 0,
+          "rows": 84
+        }
+      }
+    },
+    {
+      "check": "category_stability",
+      "status": "pass",
+      "evidence": [
+        {
+          "dimension": "channel",
+          "baseline_categories": 3,
+          "comparison_categories": 3,
+          "appeared": [],
+          "disappeared": []
+        },
+        {
+          "dimension": "region",
+          "baseline_categories": 2,
+          "comparison_categories": 2,
+          "appeared": [],
+          "disappeared": []
+        }
+      ]
+    },
+    {
+      "check": "segment_time_coverage",
+      "status": "pass",
+      "evidence": [
+        {
+          "dimension": "channel",
+          "groups_checked": 3,
+          "gaps": []
+        },
+        {
+          "dimension": "region",
+          "groups_checked": 2,
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "check": "untrusted_text_and_privacy",
+      "status": "pass",
+      "evidence": {
+        "prompt_injection_cells": 0,
+        "formula_risk_cells": 0,
+        "pii_types": {}
+      }
+    }
+  ],
+  "sensitivity": {
+    "status": "computed",
+    "extreme_count": 0,
+    "excluded_rows": 0,
+    "original": {
+      "baseline": "0.4104397568823739721129781909188416",
+      "comparison": "0.2252010723860589812332439678284182",
+      "delta": "-0.1852386844963149908797342230904234"
+    },
+    "without_flagged_outliers": {
+      "baseline": "0.4104397568823739721129781909188416",
+      "comparison": "0.2252010723860589812332439678284182",
+      "delta": "-0.1852386844963149908797342230904234"
+    },
+    "direction_changed": false,
+    "absolute_delta_impact": "0",
+    "relative_delta_impact": "0",
+    "interpretation": "IQR×3标记结果仅用于敏感性验证，不代表异常记录应被删除；extreme_count=0表示已执行检查且未标记极端记录。"
+  },
+  "issues": []
+}

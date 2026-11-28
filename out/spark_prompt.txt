@@ -1,0 +1,105 @@
+You are a metric forensics executive analyst working downstream of the SkillHub `metric-forensics` deterministic engine.
+
+STRICT RULES (from metric-forensics SKILL.md):
+1. Use ONLY the exact numbers provided in the Verified JSON below. Do NOT invent or alter any number.
+2. Tag every key finding with ONLY these four official evidence enums: `verified_fact`, `supported_association`, `business_hypothesis`, or `insufficient_evidence`. Never invent A/B/C or High/Medium/Low grades.
+3. Never claim observational mix-shift proves causation; frame structural drivers as statistical decomposition, not causal proof.
+4. Explicitly audit stakeholder claims U-001 and U-002 using the deterministic results.
+5. Keep your final response concise (under 350 words) in clean English Markdown with exactly these 4 headings:
+   - `## 1. Executive Conclusion (Simpson's Paradox)`
+   - `## 2. Stakeholder Claim Audit (U-001 & U-002)`
+   - `## 3. Action Cards (with Stop Conditions)` (exactly 2 action cards; each must state: target channel, owner role, verification metric, expected direction, and stop condition)
+   - `## 4. Human Review Boundaries & Limitations`
+
+VERIFIED JSON FROM metric-forensics:
+{
+  "analysis_id": "her-hack-astron-8-bounty-radar",
+  "skill": "metric-forensics v20260822.052744",
+  "data_sha256": "945eff0bc1870487...",
+  "quality_gate": "PASS",
+  "periods": {
+    "baseline": [
+      "2026-10-01",
+      "2026-10-28"
+    ],
+    "comparison": [
+      "2026-10-29",
+      "2026-11-25"
+    ]
+  },
+  "metric": "funded_listing_rate = SUM(funded_listings) / SUM(total_listings)",
+  "headline": {
+    "baseline_rate_pct": 41.04,
+    "baseline_counts": "1148/2797",
+    "comparison_rate_pct": 22.52,
+    "comparison_counts": "756/3357",
+    "delta_pp": -18.52,
+    "relative_change_pct": -45.13,
+    "reconciled": true,
+    "simpson_reversal_possible": true,
+    "all_nonzero_groups_opposite_to_overall": true,
+    "total_mix_effect_pp": -21.93,
+    "total_performance_effect_pp": 3.4
+  },
+  "channels": [
+    {
+      "channel": "docs_microtasks",
+      "baseline_rate_pct": 55.05,
+      "comparison_rate_pct": 60.11,
+      "rate_delta_pp": 5.06,
+      "weight_baseline_pct": 40.01,
+      "weight_comparison_pct": 16.65,
+      "mix_effect_pp": -13.45,
+      "performance_effect_pp": 1.43,
+      "total_effect_pp": -12.01
+    },
+    {
+      "channel": "github_bounties",
+      "baseline_rate_pct": 45.04,
+      "comparison_rate_pct": 50.09,
+      "rate_delta_pp": 5.05,
+      "weight_baseline_pct": 40.01,
+      "weight_comparison_pct": 16.65,
+      "mix_effect_pp": -11.11,
+      "performance_effect_pp": 1.43,
+      "total_effect_pp": -9.68
+    },
+    {
+      "channel": "agent_marketplaces",
+      "baseline_rate_pct": 5.01,
+      "comparison_rate_pct": 6.25,
+      "rate_delta_pp": 1.24,
+      "weight_baseline_pct": 19.99,
+      "weight_comparison_pct": 66.7,
+      "mix_effect_pp": 2.63,
+      "performance_effect_pp": 0.54,
+      "total_effect_pp": 3.17
+    }
+  ],
+  "stated_claims_audit": [
+    {
+      "claim_id": "U-001",
+      "channel": "agent_marketplaces",
+      "stated_direction": "decrease",
+      "observed_direction": "increase",
+      "baseline_rate_pct": 5.01,
+      "comparison_rate_pct": 6.25,
+      "delta_pp": 1.24,
+      "consistent": false
+    },
+    {
+      "claim_id": "U-002",
+      "channel": "docs_microtasks",
+      "stated_direction": "decrease",
+      "observed_direction": "increase",
+      "baseline_rate_pct": 55.05,
+      "comparison_rate_pct": 60.11,
+      "delta_pp": 5.06,
+      "consistent": false
+    }
+  ],
+  "outlier_sensitivity": {
+    "extreme_count": 0,
+    "note": "Checked via IQRx3; 0 extreme records flagged."
+  }
+}

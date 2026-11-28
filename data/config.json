@@ -1,0 +1,80 @@
+{
+  "analysis_id": "her-hack-astron-8-bounty-radar",
+  "metric": {
+    "name": "funded_listing_rate",
+    "type": "rate",
+    "numerator": "funded_listings",
+    "denominator": "total_listings"
+  },
+  "time": {
+    "column": "date",
+    "baseline": [
+      "2026-10-01",
+      "2026-10-28"
+    ],
+    "comparison": [
+      "2026-10-29",
+      "2026-11-25"
+    ],
+    "timezone": "date-only/no-timezone",
+    "calendar": {
+      "mode": "natural_days",
+      "holidays": []
+    },
+    "coverage": {
+      "block_below": 0.6,
+      "pass_at_or_above": 0.9,
+      "max_contiguous_gap": 3
+    }
+  },
+  "dimensions": [
+    "channel",
+    "region"
+  ],
+  "filters": [],
+  "grain": [
+    "date",
+    "channel",
+    "region"
+  ],
+  "unique_key": [
+    "date",
+    "channel",
+    "region"
+  ],
+  "numeric_policies": {
+    "funded_listings": "forbid",
+    "total_listings": "forbid"
+  },
+  "limits": {
+    "max_rows": 250000,
+    "max_bytes": 52428800,
+    "max_xlsx_entries": 2000,
+    "max_xlsx_uncompressed_bytes": 209715200,
+    "max_xlsx_compression_ratio": 200
+  },
+  "stated_claims": [
+    {
+      "claim_id": "U-001",
+      "dimension": "channel",
+      "group": "agent_marketplaces",
+      "measure": {
+        "type": "rate",
+        "numerator": "funded_listings",
+        "denominator": "total_listings"
+      },
+      "direction": "decrease"
+    },
+    {
+      "claim_id": "U-002",
+      "dimension": "channel",
+      "group": "docs_microtasks",
+      "measure": {
+        "type": "rate",
+        "numerator": "funded_listings",
+        "denominator": "total_listings"
+      },
+      "direction": "decrease"
+    }
+  ]
+}

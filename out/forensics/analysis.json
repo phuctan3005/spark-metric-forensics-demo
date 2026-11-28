@@ -1,0 +1,776 @@
+{
+  "analysis_id": "her-hack-astron-8-bounty-radar",
+  "status": "completed",
+  "grain": [
+    "date",
+    "channel",
+    "region"
+  ],
+  "metric": {
+    "name": "funded_listing_rate",
+    "type": "rate",
+    "numerator": "funded_listings",
+    "denominator": "total_listings"
+  },
+  "periods": {
+    "baseline": [
+      "2026-10-01",
+      "2026-10-28"
+    ],
+    "comparison": [
+      "2026-10-29",
+      "2026-11-25"
+    ]
+  },
+  "dimensions": [
+    "channel",
+    "region"
+  ],
+  "analysis_contract": {
+    "metric_formula": "SUM(funded_listings) / SUM(total_listings)",
+    "filters": [],
+    "time_column": "date",
+    "timezone": "date-only/no-timezone",
+    "calendar": {
+      "mode": "natural_days",
+      "holidays": []
+    },
+    "coverage_thresholds": {
+      "block_below": 0.6,
+      "pass_at_or_above": 0.9,
+      "max_contiguous_gap": 3
+    },
+    "stated_claims": [
+      {
+        "claim_id": "U-001",
+        "dimension": "channel",
+        "group": "agent_marketplaces",
+        "measure": {
+          "type": "rate",
+          "numerator": "funded_listings",
+          "denominator": "total_listings"
+        },
+        "direction": "decrease"
+      },
+      {
+        "claim_id": "U-002",
+        "dimension": "channel",
+        "group": "docs_microtasks",
+        "measure": {
+          "type": "rate",
+          "numerator": "funded_listings",
+          "denominator": "total_listings"
+        },
+        "direction": "decrease"
+      }
+    ]
+  },
+  "provenance": {
+    "data": {
+      "file_name": "bounty_funnel.csv",
+      "file_bytes": 8116,
+      "sha256": "945eff0bc187048777f99da96ac880148b99abbafa02ad9b869e0e74813f487f",
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "delimiter": ","
+    },
+    "config": {
+      "file_name": "config.json",
+      "file_sha256": "29bcc1b10ad76a66ccdd8fac684a2a5321656527db719834aa3fd0894cdc7ab5",
+      "canonical_sha256": "055d87824b9e8c2e38f391144d9b14dfc1ca81d4611b626bff693b1be9af3c8f"
+    },
+    "row_flow": {
+      "read": 168,
+      "after_filters": 168,
+      "baseline": 84,
+      "comparison": 84
+    },
+    "engine_version": "metric-forensics/2.0"
+  },
+  "data_quality": {
+    "gate": "PASS",
+    "dataset": {
+      "rows": 168,
+      "columns": 5,
+      "format": "csv"
+    },
+    "periods": {
+      "baseline_rows": 84,
+      "comparison_rows": 84,
+      "baseline": {
+        "period": "baseline",
+        "expected_days": 28,
+        "observed_days": 28,
+        "coverage_ratio": "1",
+        "missing_days": [],
+        "missing_days_total": 0,
+        "max_contiguous_gap": 0,
+        "rows": 84
+      },
+      "comparison": {
+        "period": "comparison",
+        "expected_days": 28,
+        "observed_days": 28,
+        "coverage_ratio": "1",
+        "missing_days": [],
+        "missing_days_total": 0,
+        "max_contiguous_gap": 0,
+        "rows": 84
+      }
+    },
+    "checks": [
+      {
+        "check": "input_structure",
+        "status": "pass",
+        "evidence": {
+          "rows": 168,
+          "columns": 5,
+          "headers_nonempty_unique": true
+        }
+      },
+      {
+        "check": "period_presence",
+        "status": "pass",
+        "evidence": {
+          "baseline_rows": 84,
+          "comparison_rows": 84
+        }
+      },
+      {
+        "check": "date_parse",
+        "status": "pass",
+        "evidence": {
+          "invalid": 0,
+          "future": 0,
+          "total": 168
+        }
+      },
+      {
+        "check": "unique_key",
+        "status": "pass",
+        "evidence": {
+          "fields": [
+            "date",
+            "channel",
+            "region"
+          ],
+          "duplicate_rows": 0
+        }
+      },
+      {
+        "check": "declared_grain",
+        "status": "pass",
+        "evidence": {
+          "fields": [
+            "date",
+            "channel",
+            "region"
+          ],
+          "duplicate_rows": 0
+        }
+      },
+      {
+        "check": "metric_numeric_fields",
+        "status": "pass",
+        "evidence": [
+          {
+            "field": "funded_listings",
+            "missing": 0,
+            "invalid": 0,
+            "negative": 0,
+            "negative_policy": "forbid",
+            "extreme_iqr3": 0,
+            "lower_bound": "-34",
+            "upper_bound": "57"
+          },
+          {
+            "field": "total_listings",
+            "missing": 0,
+            "invalid": 0,
+            "negative": 0,
+            "negative_policy": "forbid",
+            "extreme_iqr3": 0,
+            "lower_bound": "-43",
+            "upper_bound": "104"
+          }
+        ]
+      },
+      {
+        "check": "zero_denominator",
+        "status": "pass",
+        "evidence": {
+          "zero_rows": 0
+        }
+      },
+      {
+        "check": "configured_period_coverage",
+        "status": "pass",
+        "evidence": {
+          "calendar": {
+            "mode": "natural_days",
+            "holidays": []
+          },
+          "thresholds": {
+            "block_below": "0.6",
+            "pass_at_or_above": "0.9",
+            "max_contiguous_gap": 3
+          },
+          "baseline": {
+            "period": "baseline",
+            "expected_days": 28,
+            "observed_days": 28,
+            "coverage_ratio": "1",
+            "missing_days": [],
+            "missing_days_total": 0,
+            "max_contiguous_gap": 0,
+            "rows": 84
+          },
+          "comparison": {
+            "period": "comparison",
+            "expected_days": 28,
+            "observed_days": 28,
+            "coverage_ratio": "1",
+            "missing_days": [],
+            "missing_days_total": 0,
+            "max_contiguous_gap": 0,
+            "rows": 84
+          }
+        }
+      },
+      {
+        "check": "category_stability",
+        "status": "pass",
+        "evidence": [
+          {
+            "dimension": "channel",
+            "baseline_categories": 3,
+            "comparison_categories": 3,
+            "appeared": [],
+            "disappeared": []
+          },
+          {
+            "dimension": "region",
+            "baseline_categories": 2,
+            "comparison_categories": 2,
+            "appeared": [],
+            "disappeared": []
+          }
+        ]
+      },
+      {
+        "check": "segment_time_coverage",
+        "status": "pass",
+        "evidence": [
+          {
+            "dimension": "channel",
+            "groups_checked": 3,
+            "gaps": []
+          },
+          {
+            "dimension": "region",
+            "groups_checked": 2,
+            "gaps": []
+          }
+        ]
+      },
+      {
+        "check": "untrusted_text_and_privacy",
+        "status": "pass",
+        "evidence": {
+          "prompt_injection_cells": 0,
+          "formula_risk_cells": 0,
+          "pii_types": {}
+        }
+      }
+    ],
+    "sensitivity": {
+      "status": "computed",
+      "extreme_count": 0,
+      "excluded_rows": 0,
+      "original": {
+        "baseline": "0.4104397568823739721129781909188416",
+        "comparison": "0.2252010723860589812332439678284182",
+        "delta": "-0.1852386844963149908797342230904234"
+      },
+      "without_flagged_outliers": {
+        "baseline": "0.4104397568823739721129781909188416",
+        "comparison": "0.2252010723860589812332439678284182",
+        "delta": "-0.1852386844963149908797342230904234"
+      },
+      "direction_changed": false,
+      "absolute_delta_impact": "0",
+      "relative_delta_impact": "0",
+      "interpretation": "IQR×3标记结果仅用于敏感性验证，不代表异常记录应被删除；extreme_count=0表示已执行检查且未标记极端记录。"
+    },
+    "issues": []
+  },
+  "evidence_standard": {
+    "allowed_claim_types": [
+      "verified_fact",
+      "supported_association",
+      "business_hypothesis",
+      "insufficient_evidence"
+    ]
+  },
+  "evidence": {
+    "DQ-001": {
+      "kind": "data_quality",
+      "gate": "PASS",
+      "issues": []
+    },
+    "U-001": {
+      "kind": "user_statement_consistency",
+      "claim_id": "U-001",
+      "dimension": "channel",
+      "group": "agent_marketplaces",
+      "measure": {
+        "type": "rate",
+        "numerator": "funded_listings",
+        "denominator": "total_listings"
+      },
+      "stated_direction": "decrease",
+      "status": "computed",
+      "baseline": "0.05008944543828264758497316636851521",
+      "comparison": "0.0625279142474318892362661902635105",
+      "delta": "0.01243846880914924165129302389499529",
+      "observed_direction": "increase",
+      "consistent": false
+    },
+    "U-002": {
+      "kind": "user_statement_consistency",
+      "claim_id": "U-002",
+      "dimension": "channel",
+      "group": "docs_microtasks",
+      "measure": {
+        "type": "rate",
+        "numerator": "funded_listings",
+        "denominator": "total_listings"
+      },
+      "stated_direction": "decrease",
+      "status": "computed",
+      "baseline": "0.5504915102770330652368185880250223",
+      "comparison": "0.6010733452593917710196779964221825",
+      "delta": "0.0505818349823587057828594083971602",
+      "observed_direction": "increase",
+      "consistent": false
+    },
+    "M-001": {
+      "kind": "metric_movement",
+      "baseline": {
+        "value": "0.4104397568823739721129781909188416",
+        "numerator": "1148",
+        "denominator": "2797",
+        "valid_rows": 84
+      },
+      "comparison": {
+        "value": "0.2252010723860589812332439678284182",
+        "numerator": "756",
+        "denominator": "3357",
+        "valid_rows": 84
+      },
+      "delta": "-0.1852386844963149908797342230904234",
+      "relative_change": "-0.451317596285882429869875106257765"
+    },
+    "D-001": {
+      "kind": "dimension_decomposition",
+      "dimension": "channel",
+      "residual": "-0.0000000000000000000000000000000001",
+      "reconciled": true,
+      "trend_consistency": {
+        "overall_direction": "decrease",
+        "comparable_groups": [
+          {
+            "group": "agent_marketplaces",
+            "delta": "0.01243846880914924165129302389499529",
+            "direction": "increase"
+          },
+          {
+            "group": "docs_microtasks",
+            "delta": "0.0505818349823587057828594083971602",
+            "direction": "increase"
+          },
+          {
+            "group": "github_bounties",
+            "delta": "0.0504923096107085133832437280283156",
+            "direction": "increase"
+          }
+        ],
+        "all_nonzero_groups_opposite_to_overall": true,
+        "simpson_reversal_possible": true
+      },
+      "distinct_count_additivity": null,
+      "items": [
+        {
+          "group": "docs_microtasks",
+          "baseline": "0.5504915102770330652368185880250223",
+          "comparison": "0.6010733452593917710196779964221825",
+          "weight_baseline": "0.4000715051841258491240614944583482",
+          "weight_comparison": "0.1665177241584748287161155793863569",
+          "mix_effect": "-0.1344761630533948086702243930355474",
+          "performance_effect": "0.01432956145069460933115211369118422",
+          "total_effect": "-0.1201466016027001993390722793443632",
+          "effect_share": "0.6486042692939244663382594417077171"
+        },
+        {
+          "group": "github_bounties",
+          "baseline": "0.4504021447721179624664879356568365",
+          "comparison": "0.5008944543828264758497316636851521",
+          "weight_baseline": "0.4000715051841258491240614944583482",
+          "weight_comparison": "0.1665177241584748287161155793863569",
+          "mix_effect": "-0.1110894588047402034463036927929509",
+          "performance_effect": "0.01430419939502966311994653472889892",
+          "total_effect": "-0.09678525940971054032635715806405198",
+          "effect_share": "0.5224894555523358768794874271547699"
+        },
+        {
+          "group": "agent_marketplaces",
+          "baseline": "0.05008944543828264758497316636851521",
+          "comparison": "0.0625279142474318892362661902635105",
+          "weight_baseline": "0.1998569896317483017518770110833035",
+          "weight_comparison": "0.6669645516830503425677688412272863",
+          "mix_effect": "0.02630221016372435195285142199568978",
+          "performance_effect": "0.0053909663523713968328437923223021",
+          "total_effect": "0.03169317651609574878569521431799188",
+          "effect_share": "-0.1710937248462603432177468688624875"
+        }
+      ]
+    },
+    "D-002": {
+      "kind": "dimension_decomposition",
+      "dimension": "region",
+      "residual": "0.0000000000000000000000000000000001",
+      "reconciled": true,
+      "trend_consistency": {
+        "overall_direction": "decrease",
+        "comparable_groups": [
+          {
+            "group": "crypto_usdc",
+            "delta": "0.01243846880914924165129302389499529",
+            "direction": "increase"
+          },
+          {
+            "group": "global_stripe",
+            "delta": "0.0505370722965336095830515682127379",
+            "direction": "increase"
+          }
+        ],
+        "all_nonzero_groups_opposite_to_overall": true,
+        "simpson_reversal_possible": true
+      },
+      "distinct_count_additivity": null,
+      "items": [
+        {
+          "group": "global_stripe",
+          "baseline": "0.5004468275245755138516532618409294",
+          "comparison": "0.5509838998211091234347048300536673",
+          "weight_baseline": "0.8001430103682516982481229889166965",
+          "weight_comparison": "0.3330354483169496574322311587727137",
+          "mix_effect": "-0.2455656218581350121165280858284985",
+          "performance_effect": "0.02863376084572427245109864842008314",
+          "total_effect": "-0.2169318610124107396654294374084154",
+          "effect_share": "1.171093724846260343217746868862488"
+        },
+        {
+          "group": "crypto_usdc",
+          "baseline": "0.05008944543828264758497316636851521",
+          "comparison": "0.0625279142474318892362661902635105",
+          "weight_baseline": "0.1998569896317483017518770110833035",
+          "weight_comparison": "0.6669645516830503425677688412272863",
+          "mix_effect": "0.02630221016372435195285142199568978",
+          "performance_effect": "0.0053909663523713968328437923223021",
+          "total_effect": "0.03169317651609574878569521431799188",
+          "effect_share": "-0.1710937248462603432177468688624875"
+        }
+      ]
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "C-U01",
+      "claim": "用户陈述的channel=agent_marketplaces变化方向与输入数据不一致；后续分析以输入数据计算结果为准。",
+      "type": "verified_fact",
+      "evidence_ids": [
+        "U-001"
+      ],
+      "scope": "channel=agent_marketplaces",
+      "limitations": [],
+      "confidence": "high",
+      "next_validation": "核对问题描述、源系统字段和该分群两期数据，确认陈述或数据哪一侧需要修正。"
+    },
+    {
+      "claim_id": "C-U02",
+      "claim": "用户陈述的channel=docs_microtasks变化方向与输入数据不一致；后续分析以输入数据计算结果为准。",
+      "type": "verified_fact",
+      "evidence_ids": [
+        "U-002"
+      ],
+      "scope": "channel=docs_microtasks",
+      "limitations": [],
+      "confidence": "high",
+      "next_validation": "核对问题描述、源系统字段和该分群两期数据，确认陈述或数据哪一侧需要修正。"
+    },
+    {
+      "claim_id": "C-001",
+      "claim": "指标从0.4104397568823739721129781909188416变为0.2252010723860589812332439678284182，变化-0.1852386844963149908797342230904234。",
+      "type": "verified_fact",
+      "evidence_ids": [
+        "M-001"
+      ],
+      "scope": "配置中的两个时期和过滤条件",
+      "limitations": [],
+      "confidence": "high",
+      "next_validation": "持续监控同口径指标；若质量闸门为LIMITED，先修复所列问题后复算。"
+    },
+    {
+      "claim_id": "C-S01",
+      "claim": "维度channel存在整体方向与可比分群方向反转的可能，结构变化需要单独解释。",
+      "type": "supported_association",
+      "evidence_ids": [
+        "D-001"
+      ],
+      "scope": "channel",
+      "limitations": [
+        "方向反转不证明业务因果"
+      ],
+      "confidence": "medium",
+      "next_validation": "检查分群权重变化及口径映射。"
+    },
+    {
+      "claim_id": "C-S02",
+      "claim": "维度region存在整体方向与可比分群方向反转的可能，结构变化需要单独解释。",
+      "type": "supported_association",
+      "evidence_ids": [
+        "D-002"
+      ],
+      "scope": "region",
+      "limitations": [
+        "方向反转不证明业务因果"
+      ],
+      "confidence": "medium",
+      "next_validation": "检查分群权重变化及口径映射。"
+    },
+    {
+      "claim_id": "C-002",
+      "claim": "当前输入中，region=global_stripe是绝对效应最大的已计算分群，效应为-0.2169318610124107396654294374084154；该效应可能包含结构变化，不能表述为该分群自身表现恶化。",
+      "type": "supported_association",
+      "evidence_ids": [
+        "D-002"
+      ],
+      "scope": "region",
+      "limitations": [
+        "计算效应和贡献度不是因果证据"
+      ],
+      "confidence": "high",
+      "next_validation": "先排除覆盖与重复问题，再结合库存、发布、履约或营销数据验证业务机制。"
+    },
+    {
+      "claim_id": "C-003",
+      "claim": "当前单表两期观察数据不足以证明业务因果机制；贡献、结构效应和时间先后只能形成事实或关联证据。",
+      "type": "insufficient_evidence",
+      "evidence_ids": [
+        "M-001",
+        "D-002"
+      ],
+      "scope": "当前单表两期比较",
+      "limitations": [
+        "缺少随机化或准实验设计、外部机制数据与反事实证据"
+      ],
+      "confidence": "high",
+      "next_validation": "围绕候选机制补充可检验数据，并在可能时使用实验或准实验设计。"
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "A-001",
+      "claim_id": "C-002",
+      "action": "围绕region=global_stripe补充可解释业务机制的数据，并验证最小干预。",
+      "owner_role": "业务分析负责人",
+      "validation_metric": "funded_listing_rate",
+      "horizon": "下一完整业务周期",
+      "prerequisite": "先确认数据覆盖和口径稳定",
+      "risk": "仅凭贡献度直接行动可能误判因果",
+      "stop_condition": "新增证据不支持该假设或护栏指标恶化",
+      "expected_direction": "在分群自身表现不恶化的前提下，降低不利结构效应并改善总体指标",
+      "affected_scope": "region=global_stripe",
+      "recovers": "形成经验证的业务机制解释和可控干预方案"
+    }
+  ],
+  "movement": {
+    "metric_type": "rate",
+    "baseline": {
+      "value": "0.4104397568823739721129781909188416",
+      "numerator": "1148",
+      "denominator": "2797",
+      "valid_rows": 84
+    },
+    "comparison": {
+      "value": "0.2252010723860589812332439678284182",
+      "numerator": "756",
+      "denominator": "3357",
+      "valid_rows": 84
+    },
+    "delta": "-0.1852386844963149908797342230904234",
+    "relative_change": "-0.451317596285882429869875106257765",
+    "dimensions": [
+      {
+        "dimension": "channel",
+        "items": [
+          {
+            "group": "docs_microtasks",
+            "baseline": "0.5504915102770330652368185880250223",
+            "comparison": "0.6010733452593917710196779964221825",
+            "weight_baseline": "0.4000715051841258491240614944583482",
+            "weight_comparison": "0.1665177241584748287161155793863569",
+            "mix_effect": "-0.1344761630533948086702243930355474",
+            "performance_effect": "0.01432956145069460933115211369118422",
+            "total_effect": "-0.1201466016027001993390722793443632",
+            "effect_share": "0.6486042692939244663382594417077171"
+          },
+          {
+            "group": "github_bounties",
+            "baseline": "0.4504021447721179624664879356568365",
+            "comparison": "0.5008944543828264758497316636851521",
+            "weight_baseline": "0.4000715051841258491240614944583482",
+            "weight_comparison": "0.1665177241584748287161155793863569",
+            "mix_effect": "-0.1110894588047402034463036927929509",
+            "performance_effect": "0.01430419939502966311994653472889892",
+            "total_effect": "-0.09678525940971054032635715806405198",
+            "effect_share": "0.5224894555523358768794874271547699"
+          },
+          {
+            "group": "agent_marketplaces",
+            "baseline": "0.05008944543828264758497316636851521",
+            "comparison": "0.0625279142474318892362661902635105",
+            "weight_baseline": "0.1998569896317483017518770110833035",
+            "weight_comparison": "0.6669645516830503425677688412272863",
+            "mix_effect": "0.02630221016372435195285142199568978",
+            "performance_effect": "0.0053909663523713968328437923223021",
+            "total_effect": "0.03169317651609574878569521431799188",
+            "effect_share": "-0.1710937248462603432177468688624875"
+          }
+        ],
+        "explained": "-0.1852386844963149908797342230904233",
+        "residual": "-0.0000000000000000000000000000000001",
+        "reconciled": true,
+        "tolerance": "0.000000001852386844963149908797342230904234",
+        "simpson_reversal_possible": true,
+        "trend_consistency": {
+          "overall_direction": "decrease",
+          "comparable_groups": [
+            {
+              "group": "agent_marketplaces",
+              "delta": "0.01243846880914924165129302389499529",
+              "direction": "increase"
+            },
+            {
+              "group": "docs_microtasks",
+              "delta": "0.0505818349823587057828594083971602",
+              "direction": "increase"
+            },
+            {
+              "group": "github_bounties",
+              "delta": "0.0504923096107085133832437280283156",
+              "direction": "increase"
+            }
+          ],
+          "all_nonzero_groups_opposite_to_overall": true,
+          "simpson_reversal_possible": true
+        }
+      },
+      {
+        "dimension": "region",
+        "items": [
+          {
+            "group": "global_stripe",
+            "baseline": "0.5004468275245755138516532618409294",
+            "comparison": "0.5509838998211091234347048300536673",
+            "weight_baseline": "0.8001430103682516982481229889166965",
+            "weight_comparison": "0.3330354483169496574322311587727137",
+            "mix_effect": "-0.2455656218581350121165280858284985",
+            "performance_effect": "0.02863376084572427245109864842008314",
+            "total_effect": "-0.2169318610124107396654294374084154",
+            "effect_share": "1.171093724846260343217746868862488"
+          },
+          {
+            "group": "crypto_usdc",
+            "baseline": "0.05008944543828264758497316636851521",
+            "comparison": "0.0625279142474318892362661902635105",
+            "weight_baseline": "0.1998569896317483017518770110833035",
+            "weight_comparison": "0.6669645516830503425677688412272863",
+            "mix_effect": "0.02630221016372435195285142199568978",
+            "performance_effect": "0.0053909663523713968328437923223021",
+            "total_effect": "0.03169317651609574878569521431799188",
+            "effect_share": "-0.1710937248462603432177468688624875"
+          }
+        ],
+        "explained": "-0.1852386844963149908797342230904235",
+        "residual": "0.0000000000000000000000000000000001",
+        "reconciled": true,
+        "tolerance": "0.000000001852386844963149908797342230904234",
+        "simpson_reversal_possible": true,
+        "trend_consistency": {
+          "overall_direction": "decrease",
+          "comparable_groups": [
+            {
+              "group": "crypto_usdc",
+              "delta": "0.01243846880914924165129302389499529",
+              "direction": "increase"
+            },
+            {
+              "group": "global_stripe",
+              "delta": "0.0505370722965336095830515682127379",
+              "direction": "increase"
+            }
+          ],
+          "all_nonzero_groups_opposite_to_overall": true,
+          "simpson_reversal_possible": true
+        }
+      }
+    ],
+    "coupled_dimensions": []
+  },
+  "statement_consistency": [
+    {
+      "claim_id": "U-001",
+      "dimension": "channel",
+      "group": "agent_marketplaces",
+      "measure": {
+        "type": "rate",
+        "numerator": "funded_listings",
+        "denominator": "total_listings"
+      },
+      "stated_direction": "decrease",
+      "status": "computed",
+      "baseline": "0.05008944543828264758497316636851521",
+      "comparison": "0.0625279142474318892362661902635105",
+      "delta": "0.01243846880914924165129302389499529",
+      "observed_direction": "increase",
+      "consistent": false
+    },
+    {
+      "claim_id": "U-002",
+      "dimension": "channel",
+      "group": "docs_microtasks",
+      "measure": {
+        "type": "rate",
+        "numerator": "funded_listings",
+        "denominator": "total_listings"
+      },
+      "stated_direction": "decrease",
+      "status": "computed",
+      "baseline": "0.5504915102770330652368185880250223",
+      "comparison": "0.6010733452593917710196779964221825",
+      "delta": "0.0505818349823587057828594083971602",
+      "observed_direction": "increase",
+      "consistent": false
+    }
+  ],
+  "headline_driver": {
+    "dimension": "region",
+    "group": "global_stripe",
+    "effect": "-0.2169318610124107396654294374084154",
+    "evidence_id": "D-002",
+    "mix_effect": "-0.2455656218581350121165280858284985",
+    "performance_effect": "0.02863376084572427245109864842008314"
+  }
+}
